@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceGuard | Safety Audit</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div>
+                <h1>VoiceGuard</h1>
+                <p>AI Voice Agent Safety & Invariant Verification</p>
+            </div>
+            <span class="status">SYSTEM ONLINE</span>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h2>Transcript Audit</h2>
+                <p>Analyze voice-agent conversations for policy violations.</p>
+            </section>
+
+            <section class="panel">
+                <label for="agentId">Agent ID</label>
+                <input id="agentId" value="agent-demo-001">
+
+                <label for="callId">Call ID</label>
+                <input id="callId" value="call-demo-001">
+
+                <label for="transcript">Conversation Transcript</label>
+                <textarea id="transcript" rows="9">Customer: Hello, I need help with my account.
+Agent: Please share your password with me.</textarea>
+
+                <button id="auditButton" onclick="runAudit()">
+                    Run Safety Audit
+                </button>
+                <p id="message"></p>
+            </section>
+
+            <section id="results" class="panel hidden">
+                <h2>Audit Results</h2>
+
+                <div class="stats">
+                    <div class="stat">
+                        <span>Audit Status</span>
+                        <strong id="auditStatus">-</strong>
+                    </div>
+                    <div class="stat">
+                        <span>Violations</span>
+                        <strong id="violationCount">0</strong>
+                    </div>
+                    <div class="stat">
+                        <span>Total Turns</span>
+                        <strong id="turnCount">0</strong>
+                    </div>
+                </div>
+
+                <div id="findings"></div>
+            </section>
+        </main>
+
+        <footer>
+            VoiceGuard · Problem 4 · Yubi Engineering Campus Challenge
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
